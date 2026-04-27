@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penn Porterfield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: sans-serif;
+      background-color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ── Train car wall background ─────────────────────────── */
+    .train-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+
+      /* Base steel color */
+      background-color: #2a2d30;
+
+      /* Horizontal corrugated panel lines */
+      background-image:
+        /* Rivets / bolt rows */
+        radial-gradient(circle, rgba(180,180,180,0.18) 1.5px, transparent 1.5px),
+        /* Horizontal panel seams */
+        repeating-linear-gradient(
+          180deg,
+          transparent 0px,
+          transparent 78px,
+          rgba(0,0,0,0.55) 78px,
+          rgba(0,0,0,0.55) 82px,
+          rgba(255,255,255,0.04) 82px,
+          rgba(255,255,255,0.04) 84px,
+          transparent 84px
+        ),
+        /* Subtle vertical panel breaks */
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 118px,
+          rgba(0,0,0,0.3) 118px,
+          rgba(0,0,0,0.3) 121px,
+          transparent 121px
+        ),
+        /* Metallic sheen gradient */
+        linear-gradient(
+          160deg,
+          #383c40 0%,
+          #2a2d30 25%,
+          #1e2124 50%,
+          #2a2d30 75%,
+          #383c40 100%
+        );
+
+      background-size:
+        60px 80px,
+        100% 100%,
+        100% 100%,
+        100% 100%;
+
+      background-position:
+        30px 39px,
+        0 0,
+        0 0,
+        0 0;
+    }
+
+    /* Grime / weathering overlay */
+    .train-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(0,0,0,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(0,0,0,0.5) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(0,0,0,0.4) 100%);
+    }
+
+    /* Rust streaks */
+    .train-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          175deg,
+          transparent 0px,
+          transparent 140px,
+          rgba(90,40,10,0.08) 140px,
+          rgba(90,40,10,0.08) 142px
+        );
+    }
+
+    /* ── SVG filters for spray-paint texture ─────────────── */
+    svg.filters { position: absolute; width: 0; height: 0; }
+
+    /* ── Content wrapper ─────────────────────────────────── */
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem 3rem;
+      /* very faint spray-around-text bloom */
+      filter: url(#spray);
+    }
+
+    /* ── Name ────────────────────────────────────────────── */
+    h1 {
+      font-family: 'Rubik Dirt', cursive;
+      font-size: clamp(4.5rem, 13vw, 11rem);
+      line-height: 0.95;
+      color: #ff1a1a;
+      letter-spacing: -0.01em;
+
+      /* Drip + glow stack */
+      text-shadow:
+        /* inner glow */
+        0 0 8px  rgba(255,80,80,0.9),
+        0 0 20px rgba(255,0,0,0.7),
+        0 0 50px rgba(200,0,0,0.4),
+        /* drip body */
+        1px  4px  0   #cc0000,
+        2px  9px  0   #b00000,
+        2px  15px 0   #900000,
+        1px  22px 0   #7a0000,
+        1px  29px 0   rgba(100,0,0,0.7),
+        0px  36px 0   rgba(80,0,0,0.5),
+        0px  45px 0   rgba(60,0,0,0.3),
+        /* left side drip */
+       -1px  6px  0   #c00000,
+       -2px  12px 0   #980000,
+       -2px  19px 0   rgba(120,0,0,0.8),
+       -1px  27px 0   rgba(90,0,0,0.5),
+        /* hard outline for depth */
+        3px  3px  0   #500000,
+       -3px  3px  0   #500000,
+        3px -3px  0   #500000,
+       -3px -3px  0   #500000;
+
+      filter: url(#graffiti) drop-shadow(0 0 30px rgba(255,0,0,0.35));
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Quote ───────────────────────────────────────────── */
+    .quote {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.1rem, 2.8vw, 1.9rem);
+      color: #e8e0cc;
+      line-height: 1.5;
+      max-width: 680px;
+      margin: 0 auto;
+
+      text-shadow:
+        1px 1px 0   #111,
+        2px 2px 0   #000,
+        0   0   8px rgba(255,255,220,0.15);
+
+      filter: url(#marker);
+    }
+
+    .attribution {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(0.75rem, 1.8vw, 1.1rem);
+      color: #a09080;
+      margin-top: 0.9rem;
+      letter-spacing: 0.03em;
+      text-shadow: 1px 1px 0 #000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG filter definitions -->
+  <svg class="filters" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Spray-paint / edge roughness for the name -->
+      <filter id="graffiti" x="-5%" y="-5%" width="110%" height="130%">
+        <feTurbulence type="turbulence" baseFrequency="0.065 0.04"
+                      numOctaves="3" seed="8" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise"
+                           scale="4" xChannelSelector="R" yChannelSelector="G"
+                           result="displaced" />
+        <!-- slight blur to blend spray edges -->
+        <feGaussianBlur in="displaced" stdDeviation="0.6" />
+      </filter>
+
+      <!-- Marker roughness for the quote -->
+      <filter id="marker" x="-2%" y="-2%" width="104%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.03"
+                      numOctaves="2" seed="12" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise"
+                           scale="2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Ambient spray bloom around content -->
+      <filter id="spray" x="-10%" y="-10%" width="120%" height="140%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0" result="sharp" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="train-bg"></div>
+
+  <main class="content">
+    <h1>Penn Porterfield</h1>
+    <p class="quote">
+      "The future is already here —<br />it's just not evenly distributed."
+    </p>
+    <p class="attribution">— William Gibson</p>
+  </main>
+
+</body>
+</html>
